@@ -9,7 +9,8 @@ const CHUCK_NORRIS_JOKE = 'https://api.chucknorris.io/jokes/random';
 export class JokeService {
   http: HttpClient = inject(HttpClient);
 
-  dadJok = signal<string | undefined>('');
+  // With Signal
+  dadJoke = signal<string | undefined>('');
 
   getDadJoke() {
     return this.http.get<DadJoke>(DAD_JOKE, {
