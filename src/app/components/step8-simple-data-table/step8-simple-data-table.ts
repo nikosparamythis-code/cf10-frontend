@@ -35,7 +35,7 @@ export class Step8SimpleDataTable {
     }
     for (let key in this.sortOrder) {
       if (key !== sortKey) {
-        this.sortOrder[key as keyof Person] == 'none';
+        this.sortOrder[key as keyof Person] = 'none';
       }
     }
   }
