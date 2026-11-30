@@ -1,0 +1,12 @@
+<div class="d-flex flex-column align-items-center border gap-3">
+  <div class="mt-2">
+    <button class="btn btn-sm bg-success text-center text-white" (click)="togglePersonDisplay()">
+      {{ diplayPerson ? 'Clear Data' : 'Insert Data' }}
+    </button>
+  </div>
+  <div>
+    <app-step3-person-table-input
+      [person]="diplayPerson ? person : undefined"
+    ></app-step3-person-table-input>
+  </div>
+</div>

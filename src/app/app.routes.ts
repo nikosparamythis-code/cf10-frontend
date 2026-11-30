@@ -2,13 +2,13 @@ import { Routes } from '@angular/router';
 import { Step6WelcomeRouting } from './components/step6-welcome-routing/step6-welcome-routing';
 import { Step4ForDirective } from './components/step4-for-directive/step4-for-directive';
 import { Step2PersonTable } from './components/step2-person-table/step2-person-table';
-import { Step3PersonTableInput } from './components/step3-person-table-input/step3-person-table-input';
+import { Step3PersonTableInputShow } from './components/step3-person-table-input-show/step3-person-table-input-show';
 import { Step5EventBind } from './components/step5-event-bind/step5-event-bind';
 import { Step8SimpleDataTableShow } from './components/step8-simple-data-table-show/step8-simple-data-table-show';
 import { Step9ComponentOutput } from './components/step9-component-output/step9-component-output';
 import { Step10TemplateDrivenForms } from './components/step10-template-driven-forms/step10-template-driven-forms';
 import { Step11ReactiveForms } from './components/step11-reactive-forms/step11-reactive-forms';
-import { Step12HhtpClientService } from './components/step12-hhtp-client-service/step12-hhtp-client-service';
+import { Step12HttpClientService } from './components/step12-http-client-service/step12-http-client-service';
 
 export const routes: Routes = [
   {
@@ -22,7 +22,7 @@ export const routes: Routes = [
   },
   {
     path: 'component-input-example',
-    component: Step3PersonTableInput,
+    component: Step3PersonTableInputShow,
   },
   {
     path: 'for-directive-example',
@@ -50,7 +50,7 @@ export const routes: Routes = [
   },
   {
     path: 'http-client-service-example',
-    component: Step12HhtpClientService,
+    component: Step12HttpClientService,
   },
   {
     path: '',

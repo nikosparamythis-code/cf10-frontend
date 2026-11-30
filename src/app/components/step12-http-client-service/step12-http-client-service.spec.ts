@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Step12HhtpClientService } from './step12-hhtp-client-service';
+import { Step12HhtpClientService } from './step12-http-client-service';
 
 describe('Step12HhtpClientService', () => {
   let component: Step12HhtpClientService;
