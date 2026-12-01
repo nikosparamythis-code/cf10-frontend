@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { JokeService } from '../../shared/services/joke-service';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { DadJoke } from '../../shared/interfaces/joke.interface';
 
 @Component({
@@ -19,6 +19,7 @@ export class Step12HttpClientService {
 
   dadJoke$!: Observable<DadJoke>;
   dadJokeSignal = this.jokeService.dadJoke;
+  chuckJokeSignal = this.jokeService.chuckJoke;
 
   refreshDadJoke() {
     // this.jokeService.getDadJoke().subscribe({
@@ -34,11 +35,13 @@ export class Step12HttpClientService {
     //   }
     // })
 
-    // With Obs ervable
+    // With Observable
     this.dadJoke$ = this.jokeService.getDadJoke();
-    this.dadJoke$.subscribe((data) => {
-      console.log(data);
-    });
+    this.dadJoke$ = this.dadJoke$.pipe(
+      tap((data) => {
+        console.log(data);
+      }),
+    );
 
     // with signal
     this.jokeService.getDadJoke().subscribe({
@@ -49,9 +52,11 @@ export class Step12HttpClientService {
   }
 
   refreshChuckNorrisJoke() {
-    this.jokeService.getChuckNorrisJoke().subscribe((data) => {
-      this.chuckNorrisJoke = data.value;
-      console.log('CHUCK>>', this.chuckNorrisJoke);
+    this.jokeService.getChuckNorrisJoke().subscribe({
+      next: (data) => {
+        this.chuckJokeSignal.set(data.value);
+        console.log(data);
+      },
     });
   }
 }
