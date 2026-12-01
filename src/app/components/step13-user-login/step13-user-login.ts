@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserService } from '../../shared/services/user.service';
-import { ICredentials } from '../../shared/interfaces/user.interface';
+import { ICredentials, ILoggedInUser } from '../../shared/interfaces/user.interface';
+import { jwtDecode } from 'jwt-decode';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -23,9 +24,21 @@ export class Step13UserLogin {
     this.userService.loginUser(credentials).subscribe({
       next: (response) => {
         console.log(response);
+        const access_token = response.token;
+        localStorage.setItem('access_token', access_token);
+
+        const decodedTokenSubject = jwtDecode(access_token) as unknown as ILoggedInUser;
+
+        this.userService.user.set({
+          username: decodedTokenSubject.username,
+          email: decodedTokenSubject.email,
+          roles: decodedTokenSubject.roles,
+        });
+
+        console.log(decodedTokenSubject);
       },
       error: (error) => {
-        console.log('Login error: ', error);
+        console.log('Login Error', error);
       },
     });
   }

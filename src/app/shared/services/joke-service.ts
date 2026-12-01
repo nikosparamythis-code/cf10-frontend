@@ -11,6 +11,7 @@ export class JokeService {
 
   // With Signal
   dadJoke = signal<string | undefined>('');
+  chuckJoke = signal<string | undefined>('');
 
   getDadJoke() {
     return this.http.get<DadJoke>(DAD_JOKE, {
