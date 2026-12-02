@@ -13,6 +13,7 @@ import { Step13UserLogin } from './components/step13-user-login/step13-user-logi
 import { RestrictedContentExample } from './components/restricted-content-example/restricted-content-example';
 import { authGuardGuard } from './shared/guards/auth.guard-guard';
 import { Step14GoogleLogin } from './components/step14-google-login/step14-google-login';
+import { Step15CreateUser } from './components/step15-create-user/step15-create-user';
 
 export const routes: Routes = [
   {
@@ -68,6 +69,10 @@ export const routes: Routes = [
   {
     path: 'google-user-login',
     component: Step14GoogleLogin,
+  },
+  {
+    path: 'create-user',
+    component: Step15CreateUser,
   },
   {
     path: '',
